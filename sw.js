@@ -1,8 +1,9 @@
 /* CreatorKit service worker — offline app shell (network-first) */
-const CACHE = 'creatorkit-v1.0.1';
+const CACHE = 'creatorkit-v1.0.2';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'manifest.json',
   'js/core.js', 'js/app.js', 'js/gif.js',
+  'js/content/pages.js', 'js/content/guides-part1.js', 'js/content/guides-part2.js', 'js/content/guides-part3.js',
   'js/tools/01-crop.js',
   'js/tools/02-compress.js',
   'js/tools/03-blurbg.js',
