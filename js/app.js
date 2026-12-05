@@ -215,10 +215,10 @@
         '<section class="doc-block"><h2>' + CT.esc(b.h) + '</h2>' +
         (b.p || []).map(p => '<p>' + p + '</p>').join('') + '</section>').join('') +
       '</div>' + pageNav(key) + '</article>';
-    document.title = CT.esc(c.title) + ' — CreatorKit';
+    applyLang();
+    document.title = c.title + ' — CreatorKit';
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', c.lead);
-    applyLang();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     view.focus({ preventScroll: true });
   }
