@@ -1,0 +1,24 @@
+{
+  "name": "CreatorKit — SNS 크리에이터 실전 툴 30",
+  "short_name": "CreatorKit",
+  "description": "이미지·영상·텍스트·마케팅까지, SNS 크리에이터를 위한 실전 툴 30종. 업로드 없이 브라우저에서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "categories": ["productivity", "photo", "video", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "이미지 비율 크롭", "short_name": "Crop", "url": "./#/t/crop" },
+    { "name": "릴스 안전영역", "short_name": "Safe Zone", "url": "./#/t/safezone" },
+    { "name": "자막 싱크", "short_name": "Subtitles", "url": "./#/t/subtitle" }
+  ]
+}
