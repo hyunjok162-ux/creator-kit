@@ -2,13 +2,14 @@
 (function () {
   const L = CT.L;
   const LIMITS = [
-    { id: 'ig', name: 'Instagram', label: L('캡션', 'Caption'), limit: 2200, note: L('해시태그 30개까지', 'up to 30 hashtags') },
-    { id: 'threads', name: 'Threads', label: L('게시물', 'Post'), limit: 500, note: L('한 게시물 기준', 'per post') },
-    { id: 'tiktok', name: 'TikTok', label: L('캡션', 'Caption'), limit: 2200, note: L('해시태그 포함', 'hashtags included') },
-    { id: 'ytTitle', name: 'YouTube', label: L('제목', 'Title'), limit: 100, note: L('검색 노출에 중요', 'matters for search') },
-    { id: 'ytDesc', name: 'YouTube', label: L('설명', 'Description'), limit: 5000, note: L('링크·챕터 포함', 'links & chapters') },
-    { id: 'x', name: 'X', label: L('게시물', 'Post'), limit: 280, note: L('URL은 23자로 계산', 'URLs count as 23') }
+    { id: 'ig', name: 'Instagram', label: ['캡션', 'Caption'], limit: 2200, note: ['해시태그 30개까지', 'up to 30 hashtags'] },
+    { id: 'threads', name: 'Threads', label: ['게시물', 'Post'], limit: 500, note: ['한 게시물 기준', 'per post'] },
+    { id: 'tiktok', name: 'TikTok', label: ['캡션', 'Caption'], limit: 2200, note: ['해시태그 포함', 'hashtags included'] },
+    { id: 'ytTitle', name: 'YouTube', label: ['제목', 'Title'], limit: 100, note: ['검색 노출에 중요', 'matters for search'] },
+    { id: 'ytDesc', name: 'YouTube', label: ['설명', 'Description'], limit: 5000, note: ['링크·챕터 포함', 'links & chapters'] },
+    { id: 'x', name: 'X', label: ['게시물', 'Post'], limit: 280, note: ['URL은 23자로 계산', 'URLs count as 23'] }
   ];
+  const tr = (pair) => L(pair[0], pair[1]);
   CT.register({
     id: 'counter', cat: 'text', icon: 'hash',
     title: { ko: 'SNS 플랫폼별 글자수·해시태그 카운터', en: 'Platform Character & Hashtag Counter' },
@@ -59,10 +60,10 @@
           const ratio = n / p.limit;
           const cls = ratio > 1 ? 'over' : ratio > 0.9 ? 'warn' : '';
           return '<div class="limit-card" data-p="' + p.id + '">' +
-            '<div class="lc-top"><span class="lc-name">' + p.name + ' <small>' + p.label + '</small></span>' +
+            '<div class="lc-top"><span class="lc-name">' + p.name + ' <small>' + tr(p.label) + '</small></span>' +
             '<span class="lc-count ' + (ratio > 1 ? 'over' : '') + '">' + n.toLocaleString() + ' <span>/ ' + p.limit.toLocaleString() + '</span></span></div>' +
             '<div class="limit-bar ' + cls + '"><span style="width:' + Math.min(100, ratio * 100) + '%"></span></div>' +
-            '<div class="lc-note">' + (ratio > 1 ? L('⚠ ' + (n - p.limit).toLocaleString() + '자 초과', '⚠ ' + (n - p.limit) + ' over') : p.note) + '</div>' +
+            '<div class="lc-note">' + (ratio > 1 ? L('⚠ ' + (n - p.limit).toLocaleString() + '자 초과', '⚠ ' + (n - p.limit) + ' over') : tr(p.note)) + '</div>' +
             (p.id === 'ig' ? '<div class="lc-tags ' + (a.tags > 30 ? 'over' : '') + '">' + L('해시태그 ', 'Hashtags ') + a.tags + ' / 30</div>' : '') +
             '</div>';
         }).join('');

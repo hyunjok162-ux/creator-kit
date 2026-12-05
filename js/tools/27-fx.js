@@ -2,19 +2,20 @@
 (function () {
   const L = CT.L;
   const DEFAULT = [
-    { code: 'USD', name: L('미국 달러', 'US dollar'), per: 1, rate: 1380 },
-    { code: 'JPY', name: L('일본 엔', 'Japanese yen'), per: 100, rate: 920 },
-    { code: 'EUR', name: L('유로', 'Euro'), per: 1, rate: 1490 },
-    { code: 'CNY', name: L('중국 위안', 'Chinese yuan'), per: 1, rate: 190 },
-    { code: 'GBP', name: L('영국 파운드', 'British pound'), per: 1, rate: 1750 },
-    { code: 'AUD', name: L('호주 달러', 'Australian dollar'), per: 1, rate: 900 },
-    { code: 'CAD', name: L('캐나다 달러', 'Canadian dollar'), per: 1, rate: 990 },
-    { code: 'HKD', name: L('홍콩 달러', 'Hong Kong dollar'), per: 1, rate: 177 },
-    { code: 'TWD', name: L('대만 달러', 'Taiwan dollar'), per: 1, rate: 43 },
-    { code: 'SGD', name: L('싱가포르 달러', 'Singapore dollar'), per: 1, rate: 1020 },
-    { code: 'THB', name: L('태국 바트', 'Thai baht'), per: 1, rate: 39 },
-    { code: 'VND', name: L('베트남 동', 'Vietnamese dong'), per: 100, rate: 5.4 }
+    { code: 'USD', ko: '미국 달러', en: 'US dollar', per: 1, rate: 1380 },
+    { code: 'JPY', ko: '일본 엔', en: 'Japanese yen', per: 100, rate: 920 },
+    { code: 'EUR', ko: '유로', en: 'Euro', per: 1, rate: 1490 },
+    { code: 'CNY', ko: '중국 위안', en: 'Chinese yuan', per: 1, rate: 190 },
+    { code: 'GBP', ko: '영국 파운드', en: 'British pound', per: 1, rate: 1750 },
+    { code: 'AUD', ko: '호주 달러', en: 'Australian dollar', per: 1, rate: 900 },
+    { code: 'CAD', ko: '캐나다 달러', en: 'Canadian dollar', per: 1, rate: 990 },
+    { code: 'HKD', ko: '홍콩 달러', en: 'Hong Kong dollar', per: 1, rate: 177 },
+    { code: 'TWD', ko: '대만 달러', en: 'Taiwan dollar', per: 1, rate: 43 },
+    { code: 'SGD', ko: '싱가포르 달러', en: 'Singapore dollar', per: 1, rate: 1020 },
+    { code: 'THB', ko: '태국 바트', en: 'Thai baht', per: 1, rate: 39 },
+    { code: 'VND', ko: '베트남 동', en: 'Vietnamese dong', per: 100, rate: 5.4 }
   ];
+  const curName = (c) => L(c.ko || c.name || c.code, c.en || c.name || c.code);
   CT.register({
     id: 'fx', cat: 'etc', icon: 'fx',
     title: { ko: '환율 · 카드수수료 · 관세 계산기', en: 'FX, Card Fee & Customs Calculator' },
@@ -26,7 +27,7 @@
     mount(root) {
       let list = CT.LS.get('fxRates', null);
       if (!Array.isArray(list) || list.length < 5) list = JSON.parse(JSON.stringify(DEFAULT));
-      else list = list.map(c => { const d = DEFAULT.find(x => x.code === c.code); return { code: c.code, name: d ? d.name : c.name, per: c.per || 1, rate: c.rate }; });
+      else list = list.map(c => { const d = DEFAULT.find(x => x.code === c.code); return d ? Object.assign({}, d) : { code: c.code, ko: c.ko || c.name, en: c.en || c.name, per: c.per || 1, rate: c.rate }; });
       root.innerHTML =
         '<div class="split aside">' +
         '<div>' +
@@ -34,7 +35,7 @@
         '<div class="grid-2">' +
         '<div class="field"><label>' + L('금액', 'Amount') + '</label><input class="input" id="fxamt" type="number" value="100" step="0.01"></div>' +
         '<div class="field"><label>' + L('통화', 'Currency') + '</label><select class="select" id="fxcur">' +
-        list.map(c => '<option value="' + c.code + '">' + c.code + ' · ' + c.name + '</option>').join('') + '</select></div>' +
+        list.map(c => '<option value="' + c.code + '">' + c.code + ' · ' + curName(c) + '</option>').join('') + '</select></div>' +
         '</div>' +
         '<div class="fx-result" id="fxout"></div>' +
         '<div class="grid-2 mt">' +
